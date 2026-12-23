@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
-  <title>To 서지은 · Christmas 2026</title>
+  <title>To you · Christmas 2026</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -13,7 +13,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: 'Georgia', 'Times New Roman', 'Noto Serif KR', serif;
+      font-family: 'Georgia', 'Times New Roman', serif;
     }
     canvas {
       display: block;
@@ -35,7 +35,7 @@
       backdrop-filter: blur(6px);
       transition: all 0.25s ease;
       user-select: none;
-      font-family: 'Georgia', 'Noto Serif KR', serif;
+      font-family: 'Georgia', serif;
       white-space: nowrap;
     }
     .ui-btn:hover {
@@ -140,7 +140,7 @@
 <div class="toast" id="toast" translate="no"></div>
 
 <div class="memory-panel" id="memoryPanel" translate="no">
-  <h3>DEC 25, 2026 · FOR 서지은</h3>
+  <h3>DEC 25, 2026 · FOR you</h3>
   <p>May all your efforts this year not be in vain, and may the coming days bring snow, sunshine, and your favorite songs.</p>
   <p>Leave your worries in the winter night. Merry Christmas, and may the new year go smoothly.</p>
   <button class="close" id="closeMemory">Close the letter</button>
@@ -218,10 +218,9 @@ const gifts = [
 ];
 
 const sparkles = [];
-const fireworks = []; // 烟花粒子
-let fireworksActive = false; // 是否正在放烟花（一次性）
+const fireworks = [];
+let fireworksActive = false;
 
-// 删掉了“有人陪你过冬…”那条，只留 3 条
 const starWishes = [
   'May this year\'s regrets become the setup for next year\'s surprises.',
   'May your eyes always hold light, and may you become who you want to be.',
@@ -259,7 +258,6 @@ function spawnSparkles(x, y, count = 14) {
   }
 }
 
-// 生成一次烟花爆炸（在背景不同位置放几簇）
 function launchFireworks() {
   if (fireworksActive) return;
   fireworksActive = true;
@@ -290,7 +288,6 @@ function launchFireworks() {
     }, b * 280);
   }
 
-  // 约 4 秒后允许再次点击放一次
   setTimeout(() => {
     fireworksActive = false;
   }, 4200);
@@ -354,7 +351,6 @@ function drawPoinsettia(x, y, size) {
 function drawStandardTree(cx, baseY, treeH, treeW) {
   const topY = baseY - treeH;
 
-  // 树干
   ctx.save();
   const trunkGrad = ctx.createLinearGradient(cx - 26, 0, cx + 26, 0);
   trunkGrad.addColorStop(0, '#28160b');
@@ -507,12 +503,12 @@ function drawTopTextLeft() {
 
   const toSize = Math.min(W * 0.045, 38);
   const nameSize = Math.min(W * 0.038, 32);
-  ctx.font = `bold ${toSize}px 'Georgia', 'Noto Serif KR', serif`;
+  ctx.font = `bold ${toSize}px 'Georgia', serif`;
   ctx.fillText('To', marginX, startY);
 
   const toWidth = ctx.measureText('To ').width;
-  ctx.font = `italic bold ${nameSize}px 'Georgia', 'Noto Serif KR', serif`;
-  ctx.fillText('서지은', marginX + toWidth, startY);
+  ctx.font = `italic bold ${nameSize}px 'Georgia', serif`;
+  ctx.fillText('you', marginX + toWidth, startY);
 
   const msgY = startY + toSize * 1.35;
   ctx.font = `${Math.min(W * 0.017, 15)}px 'Georgia', 'Times New Roman', serif`;
@@ -610,7 +606,7 @@ document.getElementById('wishBtn').addEventListener('click', () => {
   const { cx, topY, scale } = getTreeMetrics();
   wishGlowActive = 1;
   spawnSparkles(cx, topY + 16 * scale, 28);
-  launchFireworks(); // 第一次点亮时放一次烟花
+  launchFireworks();
   showToast('May starlight never fade in your new days, and warmth always stay. ✨');
 });
 
@@ -632,7 +628,6 @@ function render() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // 烟花画在背景层（树后面）
   for (let i = fireworks.length - 1; i >= 0; i--) {
     const p = fireworks[i];
     p.x += p.vx;
