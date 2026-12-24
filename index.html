@@ -5,11 +5,15 @@
   <meta name="google" content="notranslate">
   <title>To you · Christmas 2026</title>
   <style>
+    :root {
+      --page-bg: radial-gradient(ellipse at 50% 38%, #1c344f 0%, #0d2137 40%, #040b15 100%);
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%; height: 100%;
       overflow: hidden;
-      background: #04161c;
+      background-color: #040b15;
+      background-image: var(--page-bg);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -134,8 +138,8 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 38%, #1c344f 0%, #0d2137 40%, #040b15 100%);
+      background-color: #040b15;
+      background-image: var(--page-bg);
       transition: opacity 1.9s ease, visibility 0s linear 0s;
     }
     #intro::before {
@@ -2132,13 +2136,8 @@ document.getElementById('closeMemory').addEventListener('click', () => {
 function render() {
   const { scale, cx, baseY, treeH, treeW, topY } = getTreeMetrics();
 
-  // 深蓝绿星空背景
-  const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 30, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-  bg.addColorStop(0, '#0d343a');
-  bg.addColorStop(0.55, '#062026');
-  bg.addColorStop(1, '#021014');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
+  // 背景由 body / #intro 共用的 CSS 渐变提供，这里只清空画布
+  ctx.clearRect(0, 0, W, H);
 
   // 背景小星点
   ctx.save();
@@ -2210,8 +2209,8 @@ function render() {
   drawTopTextLeft();
 
   const frontMist = ctx.createLinearGradient(0, H * 0.84, 0, H);
-  frontMist.addColorStop(0, 'rgba(2, 10, 12, 0)');
-  frontMist.addColorStop(1, 'rgba(1, 6, 8, 0.85)');
+  frontMist.addColorStop(0, 'rgba(4, 11, 21, 0)');
+  frontMist.addColorStop(1, 'rgba(2, 6, 13, 0.85)');
   ctx.fillStyle = frontMist;
   ctx.fillRect(0, H * 0.84, W, H * 0.16);
 
