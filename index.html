@@ -124,6 +124,231 @@
     .memory-panel .close:hover {
       background: rgba(245, 223, 158, 0.12);
     }
+
+    /* ===== 开屏界面 ===== */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 38%, #1c344f 0%, #0d2137 40%, #040b15 100%);
+      transition: opacity 1.9s ease, visibility 0s linear 0s;
+    }
+    #intro::before {
+      content: '';
+      position: absolute;
+      width: min(78vw, 560px);
+      height: min(78vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76, 144, 206, 0.22) 0%, rgba(39, 88, 136, 0.10) 45%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    #intro.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1.9s ease, visibility 0s linear 1.9s;
+    }
+    .intro-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .intro-star {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      background: #e8f5ff;
+      box-shadow: 0 0 7px rgba(178, 224, 255, 0.82);
+      animation: introTwinkle var(--dur, 4s) ease-in-out infinite;
+    }
+    @keyframes introTwinkle {
+      0%, 100% { opacity: var(--dim, 0.35); transform: scale(0.86); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .intro-card {
+      position: relative;
+      z-index: 1;
+      width: min(86vw, 360px);
+      padding: 40px 32px 34px;
+      text-align: center;
+      color: #f7fbff;
+      border-radius: 28px;
+      border: 1px solid rgba(168, 211, 255, 0.28);
+      background: linear-gradient(155deg, rgba(36, 69, 107, 0.86) 0%, rgba(15, 34, 58, 0.92) 46%, rgba(10, 23, 42, 0.95) 100%);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.55),
+        0 0 70px rgba(66, 136, 204, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      animation: introCardIn 1.05s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+    }
+    .intro-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at 50% 26%, rgba(84, 155, 220, 0.22), transparent 46%);
+      pointer-events: none;
+    }
+    .intro-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes introCardIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .intro-icon {
+      position: relative;
+      width: 118px;
+      height: 108px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 16px rgba(134, 210, 255, 0.44));
+      animation: introFloat 4.5s ease-in-out infinite;
+    }
+    .intro-icon::before {
+      content: '';
+      position: absolute;
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(93, 170, 235, 0.22), transparent 68%);
+      filter: blur(2px);
+    }
+    .intro-icon svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    @keyframes introFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .intro-title {
+      margin: 0;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(26px, 6.3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: #f8f4e9;
+      text-shadow: 0 0 26px rgba(160, 216, 255, 0.25);
+    }
+    .intro-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: min(230px, 80%);
+      margin: 21px auto 20px;
+    }
+    .intro-divider::before,
+    .intro-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(198, 224, 255, 0), rgba(192, 222, 252, 0.55));
+    }
+    .intro-divider::after {
+      transform: scaleX(-1);
+    }
+    .intro-diamond {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      background: #f4e4ad;
+      transform: rotate(45deg);
+      box-shadow: 0 0 11px rgba(244, 228, 173, 0.85);
+    }
+    .intro-subtitle {
+      margin: 0 0 28px;
+      color: rgba(194, 216, 238, 0.76);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+    .intro-open {
+      -webkit-appearance: none;
+      appearance: none;
+      width: min(206px, 84%);
+      height: 52px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-indent: 0.16em;
+      color: #0e223c;
+      background: linear-gradient(180deg, #ffffff 0%, #e1f2ff 42%, #b9dffb 100%);
+      box-shadow:
+        0 0 30px rgba(154, 218, 255, 0.55),
+        0 12px 26px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 #ffffff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .intro-open:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 0 38px rgba(174, 227, 255, 0.72),
+        0 15px 30px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 #ffffff;
+    }
+    .intro-open:active {
+      transform: translateY(0) scale(0.985);
+    }
+    .intro-open:focus-visible {
+      outline: 2px solid rgba(203, 234, 255, 0.9);
+      outline-offset: 4px;
+    }
+
+    body.page-entering #c,
+    body.page-entering #three-canvas {
+      animation: pageStageIn 2.6s cubic-bezier(0.22, 0.72, 0.2, 1) both;
+    }
+    body.page-entering .ui-btn {
+      animation: pageUiIn 1.7s ease 0.55s both;
+    }
+    @keyframes pageStageIn {
+      0% { opacity: 0; transform: scale(1.04); filter: blur(8px); }
+      45% { opacity: 0.72; }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes pageUiIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-height: 620px) {
+      .intro-card { padding: 30px 28px 26px; }
+      .intro-icon { width: 98px; height: 90px; margin-bottom: 10px; }
+      .intro-title { font-size: 30px; }
+      .intro-divider { margin: 15px auto 14px; }
+      .intro-subtitle { margin-bottom: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-star, .intro-icon, .intro-card { animation: none; }
+      #intro, #intro.is-leaving { transition-duration: 0.01s; }
+      body.page-entering #c,
+      body.page-entering #three-canvas,
+      body.page-entering .ui-btn { animation-duration: 0.01s; }
+    }
   </style>
 </head>
 <body>
@@ -140,6 +365,43 @@
   <p>May all your efforts this year not be in vain, and may the coming days bring snow, sunshine, and your favorite songs.</p>
   <p>Leave your worries in the winter night. Merry Christmas, and may the new year go smoothly.</p>
   <button class="close" id="closeMemory">Close the letter</button>
+</div>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-stars" id="introStars" aria-hidden="true"></div>
+  <div class="intro-card">
+    <div class="intro-icon" aria-hidden="true">
+      <svg viewBox="0 0 124 114" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="introStroke" x1="20" y1="14" x2="104" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#DDF6FF"/>
+            <stop offset="0.48" stop-color="#FFFFFF"/>
+            <stop offset="1" stop-color="#9EDCFF"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#introStroke)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="50" width="64" height="42" rx="4"/>
+          <rect x="23" y="39" width="78" height="12" rx="4"/>
+          <path d="M62 39v53"/>
+          <path d="M62 39C54 21 39 17 35.5 26.5C32.5 34.5 46 39 62 39Z"/>
+          <path d="M62 39C70 21 85 17 88.5 26.5C91.5 34.5 78 39 62 39Z"/>
+          <path d="M43 39v53" opacity="0.38"/>
+          <path d="M81 39v53" opacity="0.38"/>
+        </g>
+        <circle cx="62" cy="39" r="2.8" fill="#F2FBFF"/>
+        <g fill="#DDF6FF">
+          <path d="M25 9l2.8 7.2L35 19l-7.2 2.8L25 29l-2.8-7.2L15 19l7.2-2.8z"/>
+          <path d="M101 20l1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9-4.9-1.8 4.9-1.8z" opacity="0.85"/>
+        </g>
+        <circle cx="97" cy="45" r="1.8" fill="#CDEBFF" opacity="0.8"/>
+        <circle cx="17" cy="64" r="1.4" fill="#CDEBFF" opacity="0.65"/>
+      </svg>
+    </div>
+    <h1 class="intro-title" id="introTitle">Merry Christmas</h1>
+    <div class="intro-divider" aria-hidden="true"><span class="intro-diamond"></span></div>
+    <p class="intro-subtitle">A little winter surprise, just for you.</p>
+    <button class="intro-open" id="introOpen" type="button">Open</button>
+  </div>
 </div>
 
 <script type="importmap">
@@ -1640,7 +1902,7 @@ for (let i = 0; i < 90; i++) {
     x: Math.random(),
     y: Math.random(),
     r: 1 + Math.random() * 5,
-    vy: 0.00012 + Math.random() * 0.00022,
+    vy: 0.00015 + Math.random() * 0.00027,
     rot: Math.random() * Math.PI,
     vrot: (Math.random() - 0.5) * 0.01,
     a: 0.25 + Math.random() * 0.55,
@@ -1958,6 +2220,59 @@ function render() {
 }
 
 requestAnimationFrame(render);
+</script>
+
+<script>
+(function () {
+  const intro = document.getElementById('intro');
+  const openBtn = document.getElementById('introOpen');
+  const starLayer = document.getElementById('introStars');
+
+  if (starLayer) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 110; i++) {
+      const star = document.createElement('i');
+      star.className = 'intro-star';
+      const size = Math.random() < 0.12 ? 1.6 + Math.random() * 1.4 : 0.5 + Math.random() * 1.2;
+      star.style.left = (Math.random() * 100).toFixed(2) + '%';
+      star.style.top = (Math.random() * 100).toFixed(2) + '%';
+      star.style.width = size.toFixed(2) + 'px';
+      star.style.height = size.toFixed(2) + 'px';
+      star.style.setProperty('--dur', (2.6 + Math.random() * 3.6).toFixed(2) + 's');
+      star.style.setProperty('--dim', (0.22 + Math.random() * 0.45).toFixed(2));
+      star.style.animationDelay = (-Math.random() * 6).toFixed(2) + 's';
+      frag.appendChild(star);
+    }
+    starLayer.appendChild(frag);
+  }
+
+  let entering = false;
+
+  function enterPage() {
+    if (!intro || entering) return;
+    entering = true;
+    intro.classList.add('is-leaving');
+    intro.setAttribute('aria-hidden', 'true');
+    document.body.classList.add('page-entering');
+
+    window.setTimeout(() => {
+      intro.style.display = 'none';
+      document.body.classList.remove('page-entering');
+    }, 3000);
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', enterPage);
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (entering) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (document.activeElement === openBtn) return;
+    event.preventDefault();
+    enterPage();
+  });
+})();
 </script>
 </body>
 </html>
